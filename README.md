@@ -192,3 +192,6 @@ https://github.com/1332165192/back/releases/tag/BurpSuite
 
 ## yulong_v1.0.1
 [Release链接](https://github.com/1332165192/back/releases/tag/yulong_v1.0.1)
+
+## Qivomo-v1.5.1
+[Release链接](https://github.com/1332165192/back/releases/tag/Qivomo-v1.5.1)
