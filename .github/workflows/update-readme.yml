@@ -23,9 +23,19 @@ jobs:
           echo "url=${{ github.event.release.html_url }}" >> $GITHUB_OUTPUT
 
       - name: Update README.md
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+          RELEASE_BODY: ${{ github.event.release.body }}
+          RELEASE_URL: ${{ steps.release.outputs.url }}
         run: |
-          echo -e "\n## ${GITHUB_REF#refs/tags/}" >> README.md
-          echo -e "[Release链接](${{ github.event.release.html_url }})" >> README.md
+          {
+            echo ""
+            echo "## ${RELEASE_TAG}"
+            echo ""
+            echo "${RELEASE_BODY}"
+            echo ""
+            echo "[Release链接](${RELEASE_URL})"
+          } >> README.md
 
       - name: Commit and push changes
         run: |
